@@ -1,5 +1,5 @@
 {
     "$comment": "The codearchy commit the web app is built from (no npm packages are published yet). Bump it, then run `pnpm codearchy:fetch && pnpm install` and commit the lockfile.",
     "repository": "https://github.com/CodeArchy/codearchy.git",
-    "commit": "66efde58b62e7e5c9b7af3d7790b06e6fce154c4"
+    "commit": "c272f0d77156ac771242e155c2ed1431feaf4813"
 }
