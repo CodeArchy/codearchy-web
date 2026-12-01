@@ -24,6 +24,13 @@ import { chromium, firefox, webkit } from 'playwright';
 import { zipSync } from 'fflate';
 import { GOLDEN_POLYGLOT } from '@codearchy/conformance';
 
+/** Switches the view through the view menu (the toolbar names the current view; the menu lists them all). */
+async function viewTo(page, name) {
+    await page.click('.ca-view-switch');
+    await page.getByRole('menuitemradio', { name: new RegExp(`^${name}\\b`) }).click();
+    await page.locator('.ca-view-switch', { hasText: name }).waitFor();
+}
+
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(APP, 'dist');
 const NGINX = path.resolve(APP, '..', '..', 'docker', 'nginx', 'app-headers.conf');
@@ -144,13 +151,13 @@ for (const name of wanted) {
         await page.getByRole('button', { name: 'Close the code viewer' }).click();
 
         // Architecture: a tab beside the Map, the system in layers (built from the code until AI designs it).
-        await page.click('.ca-segmented button:has-text("Architecture")');
+        await viewTo(page, 'Architecture');
         await page.locator('.ca-arch-head h2').waitFor();
         assert.ok((await page.locator('.ca-arch-part').count()) >= 2, 'main parts drawn');
         await page.getByRole('button', { name: 'Design with AI' }).waitFor();
-        await page.click('.ca-segmented button:has-text("Map")');
+        await viewTo(page, 'Map');
         // Flows: the sample's Go main, its trace, a step in the Inspector, the declaration in the viewer, back to the Map.
-        await page.click('.ca-segmented button:has-text("Flows")');
+        await viewTo(page, 'Flows');
         await page.locator('.ca-flow-item', { hasText: 'main' }).first().click();
         await page.locator('.ca-flow-head h2', { hasText: 'main' }).waitFor();
         await page.locator('.ca-step-main', { hasText: 'main' }).first().click();
@@ -162,21 +169,21 @@ for (const name of wanted) {
         await node('mod:go/cmd/server/main.go').waitFor();
 
         // Tours: Start Here plays over the canvas; a draft from "Add to tour" downloads as an anchored tour file.
-        await page.click('.ca-segmented button:has-text("Tours")');
+        await viewTo(page, 'Tours');
         await page.locator('.ca-tour-card', { hasText: 'Start here' }).getByRole('button', { name: /^(Start|Resume|Replay)$/ }).click();
         const player = page.locator('.ca-tour-player');
         await player.locator('h3', { hasText: 'The big picture' }).waitFor();
         await player.getByRole('button', { name: 'Next' }).click();
         await player.locator('h3', { hasText: 'Where things start' }).waitFor();
         await player.getByRole('button', { name: 'Close the tour' }).click();
-        await page.click('.ca-segmented button:has-text("Map")');
+        await viewTo(page, 'Map');
         await node('pkg:rust').click(); // the tour's first step brought the canvas back to the top level
         await page.locator('.ca-inspector[data-key="pkg:rust"]').getByRole('button', { name: 'Add to tour' }).click();
         const add = page.getByRole('dialog', { name: 'Add to tour' });
         await add.getByLabel('Tour title').fill('Rust core');
         await add.getByLabel(/What should a newcomer notice/).fill('The Rust package holds the engine.');
         await add.getByRole('button', { name: 'Add step' }).click();
-        await page.click('.ca-segmented button:has-text("Tours")');
+        await viewTo(page, 'Tours');
         const draft = page.locator('.ca-tour-card', { hasText: 'Rust core' });
         const [download] = await Promise.all([page.waitForEvent('download'), draft.getByRole('button', { name: 'Download .json' }).click()]);
         assert.equal(download.suggestedFilename(), 'rust-core.json');
@@ -185,7 +192,7 @@ for (const name of wanted) {
         assert.equal(tourFile.steps[0].target.node, 'pkg:rust');
         assert.ok(tourFile.steps[0].anchorHash, 'the engine worker anchors the step');
         await draft.getByRole('button', { name: 'Discard' }).click();
-        await page.click('.ca-segmented button:has-text("Map")');
+        await viewTo(page, 'Map');
 
         // Settings (the gear after Voice): it says an index is stored, not the code; the open codebase's
         // index is listed and can't be deleted; the limit is off by default.
@@ -214,7 +221,7 @@ for (const name of wanted) {
             await page.locator('.companion-badge').waitFor();
             await node('pkg:rust').waitFor();
             assert.doesNotMatch(page.url(), /pair=/, 'the token leaves the address bar');
-            await page.click('.ca-segmented button:has-text("Flows")');
+            await viewTo(page, 'Flows');
             await page.locator('.ca-flow-item', { hasText: 'main' }).first().waitFor();
 
             // Settings → another browser: the Companion makes a one-time link.
@@ -222,15 +229,15 @@ for (const name of wanted) {
             await prefs.getByRole('button', { name: 'Make a link' }).click();
             assert.match(await prefs.locator('.copy-command code').first().textContent(), /#pair=[\w-]+@127\.0\.0\.1:\d+$/, 'a pairing link for another browser');
             await prefs.getByRole('button', { name: 'Close' }).click();
-            await page.click('.ca-segmented button:has-text("Map")');
+            await viewTo(page, 'Map');
 
             // Authorship through the Companion: the lens, then the code viewer's gutter, review and correction.
-            await page.click('.ca-segmented button:has-text("Map")');
+            await viewTo(page, 'Map');
             await page.locator('.ca-lens select option[value="authorship"]').waitFor({ state: 'attached' });
             await page.selectOption('.ca-lens select', 'authorship');
             await node('pkg:rust').locator('.ca-lens-badge').waitFor();
             // Insights: the charts (git history through the Companion), and a chart that comes back after its table.
-            await page.click('.ca-segmented button:has-text("Insights")');
+            await viewTo(page, 'Insights');
             const hot = page.locator('.ca-chart-card', { has: page.locator('h3', { hasText: 'Hotspots' }) });
             await hot.locator('.ca-chart-plot svg .ca-dot').first().waitFor();
             const dots = await hot.locator('.ca-chart-plot svg .ca-dot').count();
@@ -239,7 +246,7 @@ for (const name of wanted) {
             await hot.getByRole('tab', { name: 'Chart' }).click();
             await hot.locator('.ca-chart-plot svg .ca-dot').first().waitFor();
             assert.strictEqual(await hot.locator('.ca-chart-plot svg .ca-dot').count(), dots, 'the chart draws again after Table → Chart');
-            await page.click('.ca-segmented button:has-text("Map")');
+            await viewTo(page, 'Map');
             await page.locator('.ca-root').focus();
             await page.keyboard.press('Control+k');
             await page.locator('.ca-search input').fill('billing');
@@ -344,14 +351,14 @@ for (const name of wanted) {
         await voice.getByText('System voice').waitFor();
         await voice.getByText('Natural voice (Kokoro)').waitFor();
         await voice.getByRole('button', { name: 'Close' }).click();
-        await page.click('.ca-segmented button:has-text("Tours")');
+        await viewTo(page, 'Tours');
         await page.locator('.ca-tour-card', { hasText: 'Start here' }).getByRole('button', { name: /^(Start|Resume|Replay)$/ }).click();
         const narrate = page.locator('.ca-narration').getByRole('button', { name: /Narrat/ });
         assert.equal(await narrate.getAttribute('aria-pressed'), 'true', 'narration is on by default');
         await narrate.click();
         assert.equal(await narrate.getAttribute('aria-pressed'), 'false');
         await page.locator('.ca-tour-player').getByRole('button', { name: 'Close the tour' }).click();
-        await page.click('.ca-segmented button:has-text("Map")');
+        await viewTo(page, 'Map');
 
         await page.reload();
         await page.getByRole('button', { name: /^Offline sample$/ }).click();
