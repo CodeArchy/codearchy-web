@@ -229,6 +229,17 @@ for (const name of wanted) {
             await page.locator('.ca-lens select option[value="authorship"]').waitFor({ state: 'attached' });
             await page.selectOption('.ca-lens select', 'authorship');
             await node('pkg:rust').locator('.ca-lens-badge').waitFor();
+            // Insights: the charts (git history through the Companion), and a chart that comes back after its table.
+            await page.click('.ca-segmented button:has-text("Insights")');
+            const hot = page.locator('.ca-chart-card', { has: page.locator('h3', { hasText: 'Hotspots' }) });
+            await hot.locator('.ca-chart-plot svg .ca-dot').first().waitFor();
+            const dots = await hot.locator('.ca-chart-plot svg .ca-dot').count();
+            await hot.getByRole('tab', { name: 'Table' }).click();
+            await hot.locator('.ca-chart-table table').waitFor();
+            await hot.getByRole('tab', { name: 'Chart' }).click();
+            await hot.locator('.ca-chart-plot svg .ca-dot').first().waitFor();
+            assert.strictEqual(await hot.locator('.ca-chart-plot svg .ca-dot').count(), dots, 'the chart draws again after Table → Chart');
+            await page.click('.ca-segmented button:has-text("Map")');
             await page.locator('.ca-root').focus();
             await page.keyboard.press('Control+k');
             await page.locator('.ca-search input').fill('billing');
