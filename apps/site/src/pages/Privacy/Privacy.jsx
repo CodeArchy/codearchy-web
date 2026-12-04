@@ -4,7 +4,7 @@ import { openCookieSettings } from '../../lib/consent'
 import { LINKS } from '../../data/links'
 import './Privacy.css'
 
-const LAST_UPDATED = '26 November 2026'
+const LAST_UPDATED = '4 December 2026'
 /** A private address for data requests. Leave empty to point people to GitHub only. */
 const PRIVACY_EMAIL = ''
 
@@ -24,7 +24,7 @@ const SECTIONS = [
 const SUMMARY = [
   [CpuIcon, 'Your code stays on your machine', 'CodeArchy reads your code on your computer or in your browser tab. We never receive your code, your questions or your API keys.'],
   [SlidersIcon, 'AI is off until you turn it on', 'When you do, requests go straight from your device to the provider you pick, and you choose how much they see.'],
-  [GlobeIcon, 'Analytics only with your yes', 'This website uses Google Analytics only if you accept. Fonts, images and videos come from our own server.'],
+  [GlobeIcon, 'Analytics only with your yes', 'This website uses Google Analytics only if you accept. Fonts, images and the demo come from our own server; YouTube loads only when you play a release video.'],
   [ShieldIcon, 'No accounts, no ads', 'There is nothing to sign up for. We don’t sell data, show ads or build profiles.'],
 ]
 
@@ -178,6 +178,14 @@ export default function Privacy() {
                 may be processed by Google LLC in the United States under the EU&ndash;US Data Privacy Framework and
                 the European Commission&rsquo;s standard contractual clauses.
               </p>
+              <h3>Videos, from YouTube when you press play</h3>
+              <p>
+                The release videos on the home page show a thumbnail from our own server. Nothing is requested from
+                YouTube until you press play. Then the video loads from youtube-nocookie.com, YouTube&rsquo;s
+                privacy-enhanced mode, and YouTube may store data in your browser and receive your IP address, as for
+                any video you watch there. That is covered by{' '}
+                <Ext href="https://policies.google.com/privacy">Google&rsquo;s privacy policy</Ext>, not ours.
+              </p>
               <h3>The web app</h3>
               <p>app.codearchy.com has no analytics, no cookies and no third-party scripts.</p>
             </Section>
@@ -209,7 +217,8 @@ export default function Privacy() {
             <Section id="sharing" title="Who else is involved">
               <p>
                 We don&rsquo;t sell or share personal data. For this website we use two processors: our hosting
-                provider, which runs the server, and Google, for analytics if you allow it.
+                provider, which runs the server, and Google, for analytics if you allow it. YouTube serves a video
+                only when you press play on it, under its own policy.
               </p>
               <p>
                 Other services are ones you choose to use, under their own privacy policies:{' '}

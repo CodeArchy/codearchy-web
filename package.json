@@ -16,6 +16,7 @@
         "build:app": "pnpm codearchy:build && pnpm --filter @codearchy/app build",
         "test:app": "pnpm --filter @codearchy/app test:e2e",
         "dev:site": "npm --prefix apps/site run dev",
-        "build:site": "npm --prefix apps/site ci && npm --prefix apps/site run build"
+        "build:site": "npm --prefix apps/site ci && npm --prefix apps/site run build",
+        "videos:sync": "npm --prefix apps/site run videos"
     }
 }

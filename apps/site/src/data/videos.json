@@ -1,0 +1,142 @@
+{
+  "$comment": "Written by `npm run videos` from the YouTube playlist: run it again rather than editing this. Choose what shows, and change titles, in videos.config.js.",
+  "playlist": "PLcLB20k5wwa05ERA7jTojRJqbRxnEUzJX",
+  "channel": "https://www.youtube.com/@iyinusa",
+  "videos": [
+    {
+      "youtube": "mUTOvRpS4XU",
+      "title": "Find the Unreviewed AI Code in Any Codebase (Free & Open Source)",
+      "date": "2026-12-03",
+      "short": false,
+      "duration": "9:21",
+      "version": "2.2",
+      "summary": "11% of Excalidraw was written by AI tools, and 25,948 of those lines haven't been touched by a person since. CodeArchy 2.2 finds that code in your repo: free, open source, and it runs on your machine.",
+      "thumb": "/assets/videos/yt/mUTOvRpS4XU-38b6b445.webp",
+      "chapters": [
+        {
+          "t": 0,
+          "label": "11% of Excalidraw was written by AI"
+        },
+        {
+          "t": 20,
+          "label": "What CodeArchy does"
+        },
+        {
+          "t": 52,
+          "label": "Setup in one command: npx codearchy serve"
+        },
+        {
+          "t": 101,
+          "label": "737 files indexed in 2 seconds"
+        },
+        {
+          "t": 119,
+          "label": "The Map: real dependencies, from imports"
+        },
+        {
+          "t": 186,
+          "label": "Views: Architecture and dependency Matrix"
+        },
+        {
+          "t": 226,
+          "label": "Flows: trace an API request (Immich)"
+        },
+        {
+          "t": 264,
+          "label": "Tours: onboarding, generated for you"
+        },
+        {
+          "t": 283,
+          "label": "AI risk lens (unreviewed AI code)",
+          "new": true
+        },
+        {
+          "t": 364,
+          "label": "Knowledge risk (bus factor)",
+          "new": true
+        },
+        {
+          "t": 386,
+          "label": "Hotspots",
+          "new": true
+        },
+        {
+          "t": 400,
+          "label": "A cleaner Inspector"
+        },
+        {
+          "t": 424,
+          "label": "Insights dashboard",
+          "new": true
+        },
+        {
+          "t": 485,
+          "label": "Risk in your terminal: npx codearchy risk"
+        },
+        {
+          "t": 507,
+          "label": "Ask your AI agent (MCP find_risks)"
+        },
+        {
+          "t": 535,
+          "label": "Get CodeArchy free"
+        }
+      ]
+    },
+    {
+      "youtube": "sdJ7kT28gjI",
+      "title": "How much of each part Claude Code, Copilot, Cursor & co. wrote",
+      "date": "2026-12-01",
+      "short": true,
+      "duration": "0:10",
+      "version": "",
+      "summary": "AI authorship: how much of each part Claude Code, Copilot, Cursor & co. wrote, from the evidence they leave in git. No guessing from code style.",
+      "thumb": "/assets/videos/yt/sdJ7kT28gjI-1b45d012.webp",
+      "chapters": []
+    },
+    {
+      "youtube": "RyNM3KW7S1U",
+      "title": "Who owns what, and where one person is the risk",
+      "date": "2026-11-30",
+      "short": true,
+      "duration": "0:11",
+      "version": "",
+      "summary": "Ownership from git blame: who holds each part today, and where one person is the bus factor, before they go on leave.",
+      "thumb": "/assets/videos/yt/RyNM3KW7S1U-c08654f5.webp",
+      "chapters": []
+    },
+    {
+      "youtube": "qOPtLiCPJc0",
+      "title": "Pick an HTTP route, see the flow.",
+      "date": "2026-11-29",
+      "short": true,
+      "duration": "0:12",
+      "version": "",
+      "summary": "Pick an HTTP route, CLI command or job and follow every call in order: across services, into Postgres, Redis and the queue.",
+      "thumb": "/assets/videos/yt/qOPtLiCPJc0-e466082b.webp",
+      "chapters": []
+    },
+    {
+      "youtube": "ytPRgLuvbhg",
+      "title": "Paste a GitHub URL. Get the architecture.",
+      "date": "2026-11-28",
+      "short": true,
+      "duration": "0:32",
+      "version": "",
+      "summary": "CodeArchy maps any codebase (packages → files → symbols), traces requests end to end, and shows who owns what and how much of it AI wrote.",
+      "thumb": "/assets/videos/yt/ytPRgLuvbhg-9f27d283.webp",
+      "chapters": []
+    },
+    {
+      "youtube": "Z3AP8o8IwI4",
+      "title": "CodeArchy - Codebase to Explainable Interactive Architecture (Open-source)",
+      "date": "2026-05-17",
+      "short": false,
+      "duration": "2:38",
+      "version": "",
+      "summary": "Learning software engineering often stops at writing code. Junior developers, students, and self-taught engineers can quickly learn to code individual components but typically struggle to grasp high-level system architecture. Mentorship from senior architects is scarce, and diagramming tools require manual effort that junior developers simply don't have the context to perform.",
+      "thumb": "/assets/videos/yt/Z3AP8o8IwI4-8220d750.webp",
+      "chapters": []
+    }
+  ]
+}
