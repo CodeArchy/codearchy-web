@@ -4,6 +4,8 @@ import Hero from './components/site/Hero'
 import Samples from './components/site/Samples'
 import Features from './components/site/Features'
 import More from './components/site/More'
+import Videos from './components/site/Videos'
+import Research from './components/site/Research'
 import GetStarted from './components/site/GetStarted'
 import PrivateByDefault from './components/site/Privacy'
 import Closing from './components/site/Closing'
@@ -65,8 +67,10 @@ export default function App() {
         <Samples />
         <Features />
         <More />
+        <Videos />
         <GetStarted />
         <PrivateByDefault />
+        <Research />
         <Closing />
       </main>
       <Footer />

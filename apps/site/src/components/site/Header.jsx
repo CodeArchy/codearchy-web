@@ -2,12 +2,17 @@ import { useEffect, useState } from 'react'
 import { LINKS } from '../../data/links'
 import { GitHubIcon, MoonIcon, SunIcon } from '../icons'
 import { Logo } from './Logo'
+import { VIDEOS } from '../../lib/videos'
+
+const hasVideos = VIDEOS.length > 0
 
 const NAV = [
   { href: '/#samples', label: 'Try it' },
   { href: '/#features', label: 'Features' },
+  ...(hasVideos ? [{ href: '/#videos', label: 'Videos' }] : []),
   { href: '/#get-started', label: 'Get started' },
   { href: '/#privacy', label: 'Privacy' },
+  { href: '/#research', label: 'Research' },
 ]
 
 export default function Header({ theme, onToggleTheme }) {

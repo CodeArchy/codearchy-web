@@ -86,3 +86,13 @@
   --logo-lift: #ffffff;
   color-scheme: dark;
 }
+
+/* Chart series (checked for colour-blind separation and 3:1 against the surface, per theme). */
+:root {
+  --viz-1: #3b5bdb;
+  --viz-2: #e0621f;
+}
+:root[data-theme='dark'] {
+  --viz-1: #7b91fa;
+  --viz-2: #e76624;
+}

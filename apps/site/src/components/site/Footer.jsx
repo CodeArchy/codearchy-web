@@ -1,11 +1,12 @@
 import { LINKS } from '../../data/links'
 import { Logo } from './Logo'
+import { PLAYLIST_URL as PLAYLIST } from '../../lib/videos'
 import { openCookieSettings } from '../../lib/consent'
 
 const COLUMNS = [
   { title: 'Product', links: [['VS Code Marketplace', LINKS.marketplace], ['Open VSX', LINKS.openVsx], ['Web app', LINKS.app], ['CLI on npm', LINKS.npm]] },
-  { title: 'Guides', links: [['MCP for your agent', LINKS.mcpGuide], ['The Companion', LINKS.companionGuide], ['Authorship', LINKS.authorshipGuide], ['Changelog', LINKS.changelog]] },
-  { title: 'Project', links: [['GitHub', LINKS.github], ['Issues', LINKS.issues], ['MIT license', LINKS.license], ['Privacy policy', '/privacy']] },
+  { title: 'Guides', links: [['MCP for your agent', LINKS.mcpGuide], ['The Companion', LINKS.companionGuide], ['Authorship', LINKS.authorshipGuide], ['Changelog', LINKS.changelog], ...(PLAYLIST ? [['Videos on YouTube', PLAYLIST]] : [])] },
+  { title: 'Project', links: [['GitHub', LINKS.github], ['Issues', LINKS.issues], ['AI-authorship study', '/#research'], ['MIT license', LINKS.license], ['Privacy policy', '/privacy']] },
 ]
 
 export default function Footer() {
