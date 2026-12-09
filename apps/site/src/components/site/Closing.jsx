@@ -6,7 +6,7 @@ export default function Closing() {
     <section className="section closing" id="open-source">
       <div className="container closing__inner reveal">
         <h2>Map your codebase in a minute</h2>
-        <p className="lead">Free and open source under the MIT license. TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C#, PHP and Ruby.</p>
+        <p className="lead">Free and open source under the MIT license. TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C#, PHP, Ruby and Lua.</p>
         <div className="btn-row closing__actions">
           <a className="btn btn--primary" href={LINKS.marketplace} target="_blank" rel="noopener noreferrer">
             <VSCodeIcon />
