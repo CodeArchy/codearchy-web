@@ -128,7 +128,7 @@
   position: relative;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: #0c0e13;
+  background: #ffffff;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -138,19 +138,19 @@
   gap: 7px;
   height: 36px;
   padding: 0 14px;
-  background: #151821;
-  border-bottom: 1px solid #242a35;
+  background: #f1f3f6;
+  border-bottom: 1px solid #e2e5eb;
 }
 .demo__bar span {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #323a48;
+  background: #d3d8e0;
 }
 .demo__bar em {
   margin: 0 auto;
   padding-right: 54px;
-  color: #8a93a6;
+  color: #6b7385;
   font: 500 0.78rem var(--font);
   font-style: normal;
 }
@@ -161,7 +161,23 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+  background: #ffffff;
+}
+/* The demo is recorded in each theme; its window follows the site's. */
+[data-theme='dark'] .demo__window,
+[data-theme='dark'] .demo__video,
+[data-theme='dark'] .clip {
   background: #0c0e13;
+}
+[data-theme='dark'] .demo__bar {
+  background: #151821;
+  border-bottom-color: #242a35;
+}
+[data-theme='dark'] .demo__bar span {
+  background: #323a48;
+}
+[data-theme='dark'] .demo__bar em {
+  color: #8a93a6;
 }
 .demo__toggle {
   position: absolute;
@@ -296,7 +312,7 @@
 .clip {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: #0c0e13;
+  background: #ffffff;
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }

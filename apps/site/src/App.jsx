@@ -63,9 +63,9 @@ export default function App() {
     <>
       <Header theme={theme} onToggleTheme={toggle} />
       <main>
-        <Hero />
+        <Hero theme={theme} />
         <Samples />
-        <Features />
+        <Features theme={theme} />
         <More />
         <Videos />
         <GetStarted />

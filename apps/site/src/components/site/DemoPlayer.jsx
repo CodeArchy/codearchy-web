@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import data from '../../data/chapters.json'
+import CHAPTERS from '../../data/chapters.json'
 import { PauseIcon, PlayIcon } from '../icons'
 
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -8,39 +8,48 @@ const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').ma
  * The product demo, playing like a GIF (muted, looping, inline) but sharper and lighter,
  * with chapters: the current one is highlighted, and choosing one jumps there.
  * With reduced motion it waits on its poster until played.
+ * It's recorded once per theme from one script, so switching the theme swaps in the other
+ * recording at the same moment, still playing or paused as it was.
  */
-export default function DemoPlayer() {
+export default function DemoPlayer({ theme }) {
+  const data = CHAPTERS[theme] ?? CHAPTERS.dark
   const video = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
+  // Where to pick up after a theme switch, and whether to play (false once the visitor pauses).
+  const resume = useRef({ at: 0, play: !reduced() })
 
   useEffect(() => {
     const v = video.current
     if (!v) return
+    if (resume.current.at) v.currentTime = resume.current.at
     const onTime = () => setTime(v.currentTime)
     const onPlay = () => setPlaying(true)
     const onPause = () => setPlaying(false)
     v.addEventListener('timeupdate', onTime)
     v.addEventListener('play', onPlay)
     v.addEventListener('pause', onPause)
-    if (!reduced()) v.play().catch(() => undefined)
+    if (resume.current.play) v.play().catch(() => undefined)
     return () => {
+      resume.current.at = v.currentTime
       v.removeEventListener('timeupdate', onTime)
       v.removeEventListener('play', onPlay)
       v.removeEventListener('pause', onPause)
     }
-  }, [])
+  }, [theme])
 
   const current = data.chapters.findIndex((c, i) => time >= c.start && (i === data.chapters.length - 1 ? true : time < data.chapters[i + 1].start))
   const seek = (c) => {
     const v = video.current
     if (!v) return
     v.currentTime = c.start + 0.05
+    resume.current.play = true
     v.play().catch(() => undefined)
   }
   const toggle = () => {
     const v = video.current
     if (!v) return
+    resume.current.play = v.paused
     if (v.paused) v.play().catch(() => undefined)
     else v.pause()
   }
@@ -58,17 +67,18 @@ export default function DemoPlayer() {
         </div>
         <div className="demo__screen">
           <video
+            key={theme}
             ref={video}
             className="demo__video"
-            src="/assets/demo/demo.mp4"
-            poster="/assets/demo/demo-poster.webp"
+            src={`/assets/demo/demo-${theme}.mp4`}
+            poster={`/assets/demo/demo-poster-${theme}.webp`}
             muted
             loop
             playsInline
             preload="metadata"
             width="1440"
             height="810"
-            aria-label="CodeArchy in action: the map of a repository, who owns each part, how much AI wrote, a request traced end to end, and a guided tour"
+            aria-label="CodeArchy in action: the map of a repository, who owns each part, how much AI wrote, where the risk is, a request traced end to end, and a guided tour"
           />
           <button type="button" className={`demo__toggle${playing ? '' : ' is-paused'}`} onClick={toggle} aria-label={playing ? 'Pause the demo' : 'Play the demo'}>
             {playing ? <PauseIcon /> : <PlayIcon />}

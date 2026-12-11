@@ -105,7 +105,7 @@ export default function Research() {
         <div className="research__foot reveal">
           <CiteButton />
           <p>
-            The counter is the one behind CodeArchy’s AI authorship view.{' '}
+            The counter is the one behind CodeArchy’s AI Authorship view.{' '}
             <a href={LINKS.app} target="_blank" rel="noopener">
               Run it on your repository
             </a>

@@ -1,35 +1,84 @@
 {
-  "duration": 36.02,
-  "chapters": [
-    {
-      "id": "map",
-      "label": "Map",
-      "start": 0,
-      "end": 7.28
-    },
-    {
-      "id": "ownership",
-      "label": "Ownership",
-      "start": 7.28,
-      "end": 13.47
-    },
-    {
-      "id": "authorship",
-      "label": "AI authorship",
-      "start": 13.47,
-      "end": 19.13
-    },
-    {
-      "id": "flows",
-      "label": "Flows",
-      "start": 19.13,
-      "end": 26.58
-    },
-    {
-      "id": "tours",
-      "label": "Tours",
-      "start": 26.58,
-      "end": 33.27
-    }
-  ]
+  "dark": {
+    "duration": 48.27,
+    "chapters": [
+      {
+        "id": "map",
+        "label": "Map",
+        "start": 0,
+        "end": 7.27
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "start": 7.27,
+        "end": 12.81
+      },
+      {
+        "id": "authorship",
+        "label": "AI Authorship",
+        "start": 12.81,
+        "end": 18.33
+      },
+      {
+        "id": "risks",
+        "label": "Risks",
+        "start": 18.33,
+        "end": 28.61
+      },
+      {
+        "id": "flows",
+        "label": "Flows",
+        "start": 28.61,
+        "end": 37.04
+      },
+      {
+        "id": "tours",
+        "label": "Tours",
+        "start": 37.04,
+        "end": 45.52
+      }
+    ]
+  },
+  "light": {
+    "duration": 48.13,
+    "chapters": [
+      {
+        "id": "map",
+        "label": "Map",
+        "start": 0,
+        "end": 7.26
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "start": 7.26,
+        "end": 12.8
+      },
+      {
+        "id": "authorship",
+        "label": "AI Authorship",
+        "start": 12.8,
+        "end": 18.34
+      },
+      {
+        "id": "risks",
+        "label": "Risks",
+        "start": 18.34,
+        "end": 28.47
+      },
+      {
+        "id": "flows",
+        "label": "Flows",
+        "start": 28.47,
+        "end": 36.91
+      },
+      {
+        "id": "tours",
+        "label": "Tours",
+        "start": 36.91,
+        "end": 45.37
+      }
+    ]
+  }
 }
