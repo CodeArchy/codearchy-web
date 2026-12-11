@@ -424,7 +424,7 @@ export function App() {
                         </p>
                     ) : null}
                     <p className="muted small">
-                        TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C#, PHP, Ruby and Lua. Open source:{' '}
+                        TypeScript, JavaScript, Python, Java, Kotlin, Go, Rust, C#, PHP, Ruby, Lua and Dart. Open source:{' '}
                         <a href="https://github.com/CodeArchy/codearchy" rel="noopener noreferrer">
                             github.com/CodeArchy/codearchy
                         </a>
