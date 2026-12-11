@@ -17,10 +17,17 @@ const FEATURES = [
   },
   {
     id: 'authorship',
-    eyebrow: 'AI authorship',
+    eyebrow: 'AI Authorship',
     title: 'How much of it AI wrote',
     body: 'From the evidence AI tools leave in git: Co-authored-by trailers, coding-agent commits and tool markers. See the share for every part, by tool and over time, and put a branch report in your pull request.',
     points: ['Claude Code, Copilot, Cursor, Codex and more', 'In the editor: AI-written lines in the gutter, and Mark as reviewed', 'Shared with your team through git notes'],
+  },
+  {
+    id: 'risks',
+    eyebrow: 'Risks',
+    title: 'Where the risk is, and why',
+    body: 'Three risk lenses rank every part. AI risk finds AI-written code no person has changed since, weighed up where it changes a lot, has no test or has lost its owners. Knowledge risk shows the bus factor, and hotspots show the code that changes most. Select a part, and the Risk card shows why, factor by factor.',
+    points: ['The top risks of the whole repository, each with what to do next', 'From git history, tests and the dependency graph: nothing is guessed', 'In your terminal and your AI agent too: codearchy risk and MCP'],
   },
   {
     id: 'flows',
@@ -38,14 +45,14 @@ const FEATURES = [
   },
 ]
 
-export default function Features() {
+export default function Features({ theme }) {
   return (
     <section className="section" id="features">
       <div className="container">
         <div className="section-head reveal">
           <p className="eyebrow">What it shows you</p>
           <h2>Answers to the questions every team asks about its code</h2>
-          <p>How is it put together? Who knows this part? How much did AI write? What happens when a request comes in? Where should a new engineer start?</p>
+          <p>How is it put together? Who knows this part? How much did AI write? Where is the risk? What happens when a request comes in? Where should a new engineer start?</p>
         </div>
         <div className="features">
           {FEATURES.map((f, i) => (
@@ -60,7 +67,7 @@ export default function Features() {
                   ))}
                 </ul>
               </div>
-              <Clip id={f.id} label={`${f.eyebrow} in CodeArchy`} />
+              <Clip id={f.id} theme={theme} label={`${f.eyebrow} in CodeArchy`} />
             </article>
           ))}
         </div>

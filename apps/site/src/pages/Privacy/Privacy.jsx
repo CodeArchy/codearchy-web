@@ -102,7 +102,7 @@ export default function Privacy() {
                 rows={[
                   ['Reading code and drawing the map, lenses, flows and tours', 'On your computer (extension, CLI) or inside your browser tab (web app), with tree-sitter. Nothing is uploaded.'],
                   ['Opening a public repository by URL in the web app', 'Your browser downloads the files straight from GitHub or GitLab, without any credentials. They see the request as they would any visit.'],
-                  ['Ownership and AI authorship', 'Read from your local git history (git blame and commit metadata). Names and email addresses stay on your device and are never sent to an AI model.'],
+                  ['Ownership and AI Authorship', 'Read from your local git history (git blame and commit metadata). Names and email addresses stay on your device and are never sent to an AI model.'],
                   ['Sharing authorship with your team (optional)', 'Stored as git notes that you push to your own git remote, like any commit.'],
                   ['The Companion (codearchy serve)', 'A server on your computer that only listens on 127.0.0.1, so only your own browser can reach it.'],
                   ['The MCP server (codearchy mcp)', 'Talks to the AI agent you connect, on your computer. That agent then sends what it reads to its own provider under its own terms.'],

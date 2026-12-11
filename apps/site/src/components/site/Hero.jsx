@@ -2,7 +2,7 @@ import { LINKS } from '../../data/links'
 import { VSCodeIcon, GlobeIcon } from '../icons'
 import DemoPlayer from './DemoPlayer'
 
-export default function Hero() {
+export default function Hero({ theme }) {
   return (
     <section className="hero" id="top">
       <div className="container">
@@ -26,7 +26,7 @@ export default function Hero() {
             Also for Cursor and Windsurf on <a href={LINKS.openVsx} target="_blank" rel="noopener noreferrer">Open VSX</a>, and on the command line with <a href={LINKS.npm} target="_blank" rel="noopener noreferrer"><code>npx codearchy</code></a>.
           </p>
         </div>
-        <DemoPlayer />
+        <DemoPlayer theme={theme} />
       </div>
     </section>
   )
