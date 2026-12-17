@@ -48,7 +48,7 @@
         "fflate": "0.8.3",
         "playwright": "1.65.0",
         "typescript": "5.9.3",
-        "vite": "8.3.6",
+        "vite": "8.3.7",
         "vite-plugin-pwa": "2.0.0"
     }
 }
